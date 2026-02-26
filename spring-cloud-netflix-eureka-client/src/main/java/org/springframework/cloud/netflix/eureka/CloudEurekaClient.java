@@ -96,6 +96,7 @@ public class CloudEurekaClient extends DiscoveryClient {
 				Field registrationClientField = ReflectionUtils.findField(eurekaTransport.getClass(),
 						"registrationClient");
 				ReflectionUtils.makeAccessible(registrationClientField);
+				log.info("This is a log");
 				this.eurekaHttpClient.compareAndSet(null,
 						(EurekaHttpClient) registrationClientField.get(eurekaTransport));
 			}
@@ -117,7 +118,7 @@ public class CloudEurekaClient extends DiscoveryClient {
 		if (this.cacheRefreshedCount != null) { // might be called during construction and
 			// will be null
 			long newCount = this.cacheRefreshedCount.incrementAndGet();
-			log.trace("onCacheRefreshed called with count: " + newCount);
+			log.info("onCacheRefreshed called with count: " + newCount);
 			this.publisher.publishEvent(new HeartbeatEvent(this, newCount));
 		}
 	}
